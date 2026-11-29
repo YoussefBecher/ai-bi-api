@@ -1,4 +1,4 @@
-﻿from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -22,6 +22,7 @@ app = FastAPI(
     description="API REST de gestion des ventes pour l'application AI BI Assistant.",
     version="1.0.0",
     lifespan=lifespan,
+    swagger_ui_parameters={"supportedSubmitMethods": ["get"], "defaultModelsExpandDepth": -1},
     openapi_tags=[
         {"name": "Système", "description": "État du service."},
         {"name": "Ventes", "description": "Consultation et gestion des ventes."},
@@ -132,8 +133,10 @@ def delete_sale(sale_id: str, db: Session = Depends(get_db)):
     return Response(status_code=204)
 
 
-@app.delete("/sales", status_code=204, tags=["Ventes"], summary="Supprimer toutes les ventes")
-def delete_all_sales(db: Session = Depends(get_db)):
+@app.delete("/sales", status_code=204, tags=["Ventes"], summary="Supprimer toutes les ventes (exige ?confirm=true)")
+def delete_all_sales(confirm: bool = False, db: Session = Depends(get_db)):
+    if not confirm:
+        raise HTTPException(status_code=400, detail='Ajoutez ?confirm=true pour effacer toutes les ventes.')
     db.execute(delete(models.Sale))
     db.commit()
     return Response(status_code=204)
