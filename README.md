@@ -1,4 +1,6 @@
-﻿# AI BI Assistant : API
+# AI BI Assistant : API
+
+![Tests](https://github.com/YoussefBecher/ai-bi-api/actions/workflows/tests.yml/badge.svg)
 
 API REST de gestion des ventes pour l'application [AI BI Assistant](https://github.com/YoussefBecher/ai-bi-web). Développée avec FastAPI, SQLAlchemy et SQLite.
 
@@ -36,6 +38,15 @@ La base SQLite (`ai_bi.db`) est créée automatiquement au premier démarrage.
 ```powershell
 python etl_dwh.py
 ```
+
+## Tests
+
+```powershell
+pip install -r requirements-dev.txt
+python -m pytest -v
+```
+
+Les tests utilisent une base SQLite en mémoire : la vraie base n'est jamais modifiée.
 
 ## Limites connues
 
