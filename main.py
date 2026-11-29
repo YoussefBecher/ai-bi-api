@@ -62,7 +62,7 @@ HOME = """<!doctype html>
 <main>
   <div class="badge">&#9679; API en ligne</div>
   <h1>AI BI Assistant API</h1>
-  <p>Service REST de gestion des ventes, développé avec FastAPI.</p>
+  <p>Service REST de gestion des ventes.</p>
   <div class="card"><strong>__COUNT__</strong><span>ventes enregistrées</span></div>
   <a class="primary" href="/docs">Documentation</a>
   <a href="http://localhost:5173">Ouvrir l'application</a>
